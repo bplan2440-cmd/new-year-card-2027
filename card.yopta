@@ -1,0 +1,48 @@
+ясенХуй nameInput сука ксива.вычислитьЛохаПоНомеру("nameInput") нах
+ясенХуй openCard сука ксива.вычислитьЛохаПоНомеру("openCard") нах
+ясенХуй start сука ксива.вычислитьЛохаПоНомеру("start") нах
+ясенХуй card сука ксива.вычислитьЛохаПоНомеру("card") нах
+ясенХуй recipient сука ксива.вычислитьЛохаПоНомеру("recipient") нах
+ясенХуй back сука ксива.вычислитьЛохаПоНомеру("back") нах
+
+йопта openGreeting() жЫ
+  ясенХуй name сука nameInput.валио.вырезатьОчко() нах
+  вилкойвглаз(name ровно "") жЫ
+    nameInput.хуёкус() нах
+    nameInput.style.borderColor сука "#ef4444" нах
+    отвечаю нах
+  есть
+
+  recipient.ухтыжёптыжМалява сука name плюсуюНа "!" нах
+  nameInput.style.borderColor сука "" нах
+  start.style.opacity сука "0" нах
+  start.style.transform сука "scale(.94)" нах
+
+  получитьСрок(йопта() жЫ
+    start.style.display сука "none" нах
+    card.className сука "card show" нах
+  есть нах, 300 нах) нах
+есть
+
+йопта changeName() жЫ
+  card.className сука "card" нах
+  card.style.display сука "none" нах
+  start.style.display сука "block" нах
+  start.style.opacity сука "1" нах
+  start.style.transform сука "scale(1)" нах
+  nameInput.валио сука "" нах
+  nameInput.хуёкус() нах
+есть
+
+openCard.добавитьВертухай("click", openGreeting) нах
+back.добавитьВертухай("click", changeName) нах
+
+nameInput.добавитьВертухай("keydown", йопта(event) жЫ
+  вилкойвглаз(event.key ровно "Enter") жЫ
+    openGreeting() нах
+  есть
+есть) нах
+
+nameInput.добавитьВертухай("input", йопта() жЫ
+  nameInput.style.borderColor сука "" нах
+есть) нах

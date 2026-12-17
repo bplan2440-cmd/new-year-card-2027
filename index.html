@@ -338,56 +338,7 @@
     </section>
   </main>
 
-  <script language="YoptaScript">
-    ясенХуй nameInput сука ксива.вычислитьЛохаПоНомеру("nameInput") нах
-    ясенХуй openCard сука ксива.вычислитьЛохаПоНомеру("openCard") нах
-    ясенХуй start сука ксива.вычислитьЛохаПоНомеру("start") нах
-    ясенХуй card сука ксива.вычислитьЛохаПоНомеру("card") нах
-    ясенХуй recipient сука ксива.вычислитьЛохаПоНомеру("recipient") нах
-    ясенХуй back сука ксива.вычислитьЛохаПоНомеру("back") нах
-
-    йопта openGreeting() жЫ
-      ясенХуй name сука nameInput.валио.вырезатьОчко() нах
-      вилкойвглаз(name ровно "") жЫ
-        nameInput.хуёкус() нах
-        nameInput.style.borderColor сука "#ef4444" нах
-        отвечаю нах
-      есть
-
-      recipient.ухтыжёптыжМалява сука name плюсуюНа "!" нах
-      nameInput.style.borderColor сука "" нах
-      start.style.opacity сука "0" нах
-      start.style.transform сука "scale(.94)" нах
-
-      получитьСрок(йопта() жЫ
-        start.style.display сука "none" нах
-        card.className сука "card show" нах
-      есть нах, 300 нах) нах
-    есть
-
-    йопта changeName() жЫ
-      card.className сука "card" нах
-      card.style.display сука "none" нах
-      start.style.display сука "block" нах
-      start.style.opacity сука "1" нах
-      start.style.transform сука "scale(1)" нах
-      nameInput.валио сука "" нах
-      nameInput.хуёкус() нах
-    есть
-
-    openCard.добавитьВертухай("click", openGreeting) нах
-    back.добавитьВертухай("click", changeName) нах
-
-    nameInput.добавитьВертухай("keydown", йопта(event) жЫ
-      вилкойвглаз(event.key ровно "Enter") жЫ
-        openGreeting() нах
-      есть
-    есть) нах
-
-    nameInput.добавитьВертухай("input", йопта() жЫ
-      nameInput.style.borderColor сука "" нах
-    есть) нах
-  </script>
+  <script language="YoptaScript" src="card.yopta"></script>
 
   <script src="yopta.min.js"></script>
 
@@ -404,48 +355,6 @@
       flake.style.setProperty("--drift", (-80 + Math.random() * 160) + "px");
       snow.appendChild(flake);
     }
-
-    const nameInput = document.getElementById("nameInput");
-    const openCard = document.getElementById("openCard");
-    const start = document.getElementById("start");
-    const card = document.getElementById("card");
-    const recipient = document.getElementById("recipient");
-    const back = document.getElementById("back");
-
-    function openGreeting() {
-      const name = nameInput.value.trim();
-      if (!name) {
-        nameInput.focus();
-        nameInput.style.borderColor = "#ef4444";
-        return;
-      }
-
-      recipient.textContent = name + "!";
-      start.style.opacity = "0";
-      start.style.transform = "scale(.94)";
-      setTimeout(() => {
-        start.style.display = "none";
-        card.classList.add("show");
-      }, 300);
-    }
-
-    openCard.addEventListener("click", openGreeting);
-    nameInput.addEventListener("keydown", event => {
-      if (event.key === "Enter") openGreeting();
-    });
-    nameInput.addEventListener("input", () => {
-      nameInput.style.borderColor = "";
-    });
-    back.addEventListener("click", () => {
-      card.classList.remove("show");
-      card.style.display = "none";
-      start.style.display = "block";
-      requestAnimationFrame(() => {
-        start.style.opacity = "1";
-        start.style.transform = "scale(1)";
-        nameInput.select();
-      });
-    });
   </script>
 </body>
 </html>
