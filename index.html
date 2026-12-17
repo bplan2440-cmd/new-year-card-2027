@@ -349,45 +349,49 @@
     </section>
   </main>
 
-  <script language="YoptaScript" src="card.yopta"></script>
-  <script src="yopta.min.js"></script>
+  <script language="YoptaScript">
+    гыы nameInput сука ксива.вычислитьЛохаПоНомеру("nameInput") нах
+    гыы openCard сука ксива.вычислитьЛохаПоНомеру("openCard") нах
+    гыы start сука ксива.вычислитьЛохаПоНомеру("start") нах
+    гыы card сука ксива.вычислитьЛохаПоНомеру("card") нах
+    гыы recipient сука ксива.вычислитьЛохаПоНомеру("recipient") нах
+    гыы back сука ксива.вычислитьЛохаПоНомеру("back") нах
 
-  <script>
-    function openGreeting() {
-      var nameInput = document.getElementById("nameInput");
-      var name = nameInput.value.trim();
-      if (!name) {
-        nameInput.focus();
-        nameInput.style.borderColor = "#ef4444";
-        return;
-      }
-      document.getElementById("recipient").textContent = name + "!";
-      var start = document.getElementById("start");
-      var card = document.getElementById("card");
-      start.style.opacity = "0";
-      start.style.transform = "scale(.94)";
-      window.setTimeout(function () {
-        start.style.display = "none";
-        card.className = "card show";
-      }, 300);
-    }
+    йопта openGreeting() жЫ
+      гыы name сука nameInput.валио.вырезатьОчко() нах
+      вилкойвглаз(name ровно "") жЫ
+        nameInput.хуёкус() нах
+        nameInput.style.borderColor сука "#ef4444" нах
+        отвечаю нах
+      есть
+      recipient.ухтыжёптыжМалява сука name плюсуюНа "!" нах
+      start.style.opacity сука "0" нах
+      start.style.transform сука "scale(.94)" нах
+      получитьСрок(йопта() жЫ
+        start.style.display сука "none" нах
+        card.className сука "card show" нах
+      есть нах, 300 нах) нах
+    есть
 
-    document.getElementById("openCard").addEventListener("click", openGreeting);
-    document.getElementById("nameInput").addEventListener("keydown", function (event) {
-      if (event.key === "Enter") openGreeting();
-    });
-    document.getElementById("back").addEventListener("click", function () {
-      var card = document.getElementById("card");
-      var start = document.getElementById("start");
-      var nameInput = document.getElementById("nameInput");
-      card.className = "card";
-      card.style.display = "none";
-      start.style.display = "block";
-      start.style.opacity = "1";
-      start.style.transform = "scale(1)";
-      nameInput.value = "";
-      nameInput.focus();
-    });
+    йопта changeName() жЫ
+      card.className сука "card" нах
+      card.style.display сука "none" нах
+      start.style.display сука "block" нах
+      start.style.opacity сука "1" нах
+      start.style.transform сука "scale(1)" нах
+      nameInput.валио сука "" нах
+      nameInput.хуёкус() нах
+    есть
+
+    openCard.добавитьВертухай("click", openGreeting) нах
+    back.добавитьВертухай("click", changeName) нах
+    nameInput.добавитьВертухай("keydown", йопта(event) жЫ
+      вилкойвглаз(event.key ровно "Enter") жЫ
+        openGreeting() нах
+      есть
+    есть) нах
   </script>
+
+  <script src="yopta-205.js"></script>
 </body>
 </html>
