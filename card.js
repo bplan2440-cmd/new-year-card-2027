@@ -23,13 +23,7 @@ function openGreeting() {
 }
 
 function changeName() {
-  card.className = "card";
-  card.style.display = "none";
-  start.style.display = "block";
-  start.style.opacity = "1";
-  start.style.transform = "scale(1)";
-  nameInput.value = "";
-  nameInput.focus();
+  window.location.reload();
 }
 
 openCard.addEventListener("click", openGreeting);
