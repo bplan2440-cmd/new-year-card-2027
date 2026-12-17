@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новогоднее поздравление</title>
+  <style>
+    :root {
+      --gold: #ffd700;
+      --red: #ef4444;
+      --green: #2c7a52;
+      --cream: #fff8dc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: Segoe UI, Arial, sans-serif;
+      color: white;
+      background:
+        radial-gradient(circle at 50% 20%, #23518f 0, #10284d 45%, #071326 100%);
+    }
+
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -20px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+      opacity: .85;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+      }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .start,
+    .card {
+      width: min(720px, 100%);
+      text-align: center;
+      transition: .7s ease;
+    }
+
+    .start {
+      padding: 38px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 24px;
+      background: rgba(7, 19, 38, .76);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, .35);
+    }
+
+    .start h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 6vw, 48px);
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(255, 215, 0, .35);
+    }
+
+    .start p {
+      margin: 0 0 24px;
+      color: #dbeafe;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input,
+    button {
+      min-height: 52px;
+      border-radius: 12px;
+      font: inherit;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .28);
+      padding: 0 16px;
+      color: white;
+      background: rgba(255, 255, 255, .1);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+    }
+
+    button {
+      min-width: 170px;
+      border: 0;
+      padding: 0 20px;
+      cursor: pointer;
+      color: #402900;
+      background: var(--gold);
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(255, 215, 0, .22);
+    }
+
+    button:hover { filter: brightness(1.08); }
+
+    .card {
+      display: none;
+      position: relative;
+      min-height: 620px;
+      border: 8px solid rgba(255, 255, 255, .92);
+      border-radius: 28px;
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.09), transparent 35%),
+        linear-gradient(160deg, #155b42 0, #0d3d32 55%, #08291f 100%);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, .45),
+        inset 0 0 40px rgba(255, 215, 0, .08);
+    }
+
+    .card.show {
+      display: block;
+      animation: appear .9s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: scale(.92) translateY(30px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .year {
+      margin: 12px 0 2px;
+      color: var(--gold);
+      font-size: clamp(58px, 14vw, 110px);
+      line-height: .9;
+      font-weight: 900;
+      letter-spacing: -5px;
+      text-shadow: 0 8px 25px rgba(255, 215, 0, .22);
+    }
+
+    .wish {
+      margin: 18px auto 8px;
+      max-width: 560px;
+      color: var(--cream);
+      font-size: clamp(20px, 4vw, 34px);
+      line-height: 1.25;
+    }
+
+    .recipient {
+      margin: 10px 0 0;
+      color: #ffffff;
+      font-size: clamp(24px, 5vw, 42px);
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+    }
+
+    .message {
+      max-width: 540px;
+      margin: 16px auto 0;
+      color: #dff7ea;
+      font-size: clamp(14px, 2.5vw, 18px);
+      line-height: 1.55;
+    }
+
+    .tree {
+      position: relative;
+      width: 270px;
+      height: 260px;
+      margin: 8px auto 0;
+    }
+
+    .tree-part {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 90px solid transparent;
+      border-right: 90px solid transparent;
+      border-bottom: 125px solid #236c44;
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .18));
+    }
+
+    .tree-part.top {
+      top: 18px;
+      border-left-width: 55px;
+      border-right-width: 55px;
+      border-bottom-width: 82px;
+      border-bottom-color: #2f8a58;
+    }
+
+    .tree-part.middle {
+      top: 78px;
+      border-left-width: 74px;
+      border-right-width: 74px;
+      border-bottom-width: 105px;
+    }
+
+    .tree-part.bottom {
+      top: 142px;
+      border-left-width: 94px;
+      border-right-width: 94px;
+      border-bottom-width: 118px;
+      border-bottom-color: #1d603d;
+    }
+
+    .trunk {
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 28px;
+      height: 42px;
+      transform: translateX(-50%);
+      background: #704629;
+    }
+
+    .star {
+      position: absolute;
+      z-index: 4;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 38px;
+      text-shadow: 0 0 18px rgba(255, 215, 0, .9);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { transform: translateX(-50%) scale(1.18) rotate(8deg); }
+    }
+
+    .bulb {
+      position: absolute;
+      z-index: 5;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px currentColor;
+      animation: twinkle 1.2s ease-in-out infinite alternate;
+    }
+
+    .b1 { left: 126px; top: 92px; color: #ffd700; }
+    .b2 { left: 92px; top: 130px; color: #ef4444; animation-delay: -.4s; }
+    .b3 { left: 157px; top: 145px; color: #60a5fa; animation-delay: -.7s; }
+    .b4 { left: 65px; top: 188px; color: #f472b6; animation-delay: -.2s; }
+    .b5 { left: 190px; top: 202px; color: #ffd700; animation-delay: -.9s; }
+
+    @keyframes twinkle {
+      to { opacity: .25; transform: scale(.7); }
+    }
+
+    .back {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      min-width: auto;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+      background: transparent;
+      box-shadow: none;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .name-row { flex-direction: column; }
+      button { width: 100%; }
+      .card { min-height: 580px; }
+      .tree { transform: scale(.84); margin-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <main class="scene">
+    <section class="start" id="start">
+      <h1>Новогодняя открытка</h1>
+      <p>Введите имя, и мы создадим для вас праздничное поздравление</p>
+      <div class="name-row">
+        <input id="nameInput" type="text" maxlength="30" placeholder="Например: Алексей" autocomplete="name">
+        <button id="openCard" type="button">Открыть открытку</button>
+      </div>
+    </section>
+
+    <section class="card" id="card" aria-live="polite">
+      <div class="tree" aria-hidden="true">
+        <div class="star">★</div>
+        <div class="tree-part top"></div>
+        <div class="tree-part middle"></div>
+        <div class="tree-part bottom"></div>
+        <div class="trunk"></div>
+        <div class="bulb b1"></div>
+        <div class="bulb b2"></div>
+        <div class="bulb b3"></div>
+        <div class="bulb b4"></div>
+        <div class="bulb b5"></div>
+      </div>
+
+      <div class="year">2027</div>
+      <h2 class="wish">С Новым годом!</h2>
+      <p class="recipient" id="recipient"></p>
+      <p class="message">
+        Пусть новый год принесёт здоровье, удачу и вдохновение!
+        Пусть мечты становятся ближе, а каждый день будет ярким и счастливым.
+      </p>
+      <button class="back" id="back" type="button">Изменить имя</button>
+    </section>
+  </main>
+
+  <script>
+    const snow = document.getElementById("snow");
+    for (let i = 0; i < 70; i++) {
+      const flake = document.createElement("div");
+      flake.className = "flake";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.width = flake.style.height = (3 + Math.random() * 7) + "px";
+      flake.style.opacity = .35 + Math.random() * .65;
+      flake.style.animationDuration = (5 + Math.random() * 9) + "s";
+      flake.style.animationDelay = (-Math.random() * 12) + "s";
+      flake.style.setProperty("--drift", (-80 + Math.random() * 160) + "px");
+      snow.appendChild(flake);
+    }
+
+    const nameInput = document.getElementById("nameInput");
+    const openCard = document.getElementById("openCard");
+    const start = document.getElementById("start");
+    const card = document.getElementById("card");
+    const recipient = document.getElementById("recipient");
+    const back = document.getElementById("back");
+
+    function openGreeting() {
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.focus();
+        nameInput.style.borderColor = "#ef4444";
+        return;
+      }
+
+      recipient.textContent = name + "!";
+      start.style.opacity = "0";
+      start.style.transform = "scale(.94)";
+      setTimeout(() => {
+        start.style.display = "none";
+        card.classList.add("show");
+      }, 300);
+    }
+
+    openCard.addEventListener("click", openGreeting);
+    nameInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") openGreeting();
+    });
+    nameInput.addEventListener("input", () => {
+      nameInput.style.borderColor = "";
+    });
+    back.addEventListener("click", () => {
+      card.classList.remove("show");
+      card.style.display = "none";
+      start.style.display = "block";
+      requestAnimationFrame(() => {
+        start.style.opacity = "1";
+        start.style.transform = "scale(1)";
+        nameInput.select();
+      });
+    });
+  </script>
+</body>
+</html>
